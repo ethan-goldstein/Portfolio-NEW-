@@ -28,6 +28,12 @@ Everything is made of dots. One field of about 27,000 of them draws the opening,
 - **`src/content/meta.js`** and **`scripts/pages.mjs`**: the build writes a real HTML file for every page, with its own title, description and preview picture, plus a sitemap.
 - With reduced motion switched on, or without WebGL, everything still shows and works. It just skips the dots.
 
+## Changing things
+
+- **Words, projects and jobs**: `src/content/data.js`.
+- **Pictures and videos**: put the file in `public/assets/` and name it in `data.js` with `asset('file.mp4')`. Keep pictures under about 500 KB.
+- **Resume**: replace `src/assets/ethan-goldstein-resume.pdf`, and `src/assets/resume-page.jpg` with a picture of the page. The build gives the PDF a new address each time, so nobody gets an old copy.
+
 ## Stack
 
 React 18, Vite 5, React Router, WebGL2. GitHub Actions to GitHub Pages. Type is Anybody and Mona Sans.

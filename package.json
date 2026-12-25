@@ -12,10 +12,6 @@
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.0",
     "@fontsource-variable/mona-sans": "^6.0.0",
-    "framer-motion": "^11.11.9",
-    "lenis": "^1.1.16",
-    "motion": "^12.41.0",
-    "ogl": "^1.0.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.27.0"
