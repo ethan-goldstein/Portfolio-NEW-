@@ -1,89 +1,74 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { experience } from '../content/data'
-import Reveal from '../components/Reveal'
-import FluidText from '../components/FluidText'
-import GradualBlur from '../components/GradualBlur'
+import { experience, education } from '../content/data'
+import DotPicture from '../dots/DotPicture'
 
-/* Work + education merged, newest first (ongoing entries sort to the top),
-   then shown as side-by-side pairs down the timeline. */
-const entries = [
-  ...experience.work.map((w) => ({ ...w, kind: 'Work', title: w.role })),
-  ...experience.school.map((s) => ({ ...s, kind: 'Education', title: s.degree })),
-]
+const all = [...experience, ...education]
 
-const endYear = (e) => {
-  if (/present/i.test(e.period)) return 9999
-  const m = /(\d{4})\s*$/.exec(e.period)
-  return m ? Number(m[1]) : 0
-}
-
-const sorted = [...entries].sort((a, b) => endYear(b) - endYear(a))
-const pairs = []
-for (let i = 0; i < sorted.length; i += 2) pairs.push(sorted.slice(i, i + 2))
-
+/* On a desktop: pick on the left, read on the right. On a phone the list goes away and every
+   entry is simply there to scroll through. */
 export default function Experience() {
+  const [at, setAt] = useState(0)
+  // on a phone every job is on the page at once, so each gets a plain drawing of its own
+  const [phone, setPhone] = useState(() => window.innerWidth <= 640)
+  useEffect(() => {
+    const size = () => setPhone(window.innerWidth <= 640)
+    window.addEventListener('resize', size)
+    return () => window.removeEventListener('resize', size)
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || window.innerWidth <= 640) return
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+      if (!step) return
+      e.preventDefault()
+      setAt((i) => (i + step + all.length) % all.length)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const group = (title, items, from) => (
+    <div className="xp-group">
+      <h2>{title}</h2>
+      <ol>
+        {items.map((e, i) => (
+          <li key={e.org}>
+            <button className={from + i === at ? 'on' : ''} aria-current={from + i === at ? 'true' : undefined} onClick={() => setAt(from + i)}>
+              <span className="stretch">{e.short ?? e.org}</span>
+              <small>{e.period}</small>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+
   return (
-    <section className="bgd bgd--xp">
-      <div className="bgd-hero">
-        <p className="page-index">05 · Experience</p>
-        <h1 className="bgd-hero-title bgd-hero-title--sm">
-          <FluidText text="The Journey" />
-        </h1>
-        <p className="bgd-hero-loc">Work &amp; education, scroll through the timeline.</p>
-        <div className="bgd-scroll-cue" aria-hidden="true">
-          SCROLL
-          <span />
-        </div>
+    <section className="xp screen">
+      <h1 className="sr-only">Experience</h1>
+      <div className="xp-list">
+        {group('Work', experience, 0)}
+        {group('School', education, experience.length)}
       </div>
-
-      {pairs.map((pair, pi) => (
-        <div className="bgd-section bgd-section--duo" id={`xp-${pi}`} key={pi}>
-          <div className="bgd-pair">
-            {pair.map((e, ci) => (
-              <Reveal key={`${e.org}-${e.title}`} delay={ci * 0.18} y={46} className="bgd-pair-slot">
-                <article className="bgd-card">
-                  <p className="bgd-kicker">{e.kind} · {e.period}</p>
-                  <h2 className="bgd-xp-role">{e.title}</h2>
-                  <p className="bgd-xp-org">{e.org} · {e.location}</p>
-                  <ul className="bgd-points">
-                    {e.points.map((p, j) => (
-                      <li key={j}>
-                        <div>{p}</div>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      ))}
-
-      <div className="bgd-end">
-        <Reveal>
-          <span className="bgd-end-mark" aria-hidden="true">
-            EG
-          </span>
-        </Reveal>
-        <Reveal delay={0.12}>
-          <Link className="bgd-next" to="/resume" data-cursor="hover">
-            Next: Resume →
-          </Link>
-        </Reveal>
+      <div className="xp-show">
+        {all.map((e, i) => (
+          <article key={e.org} className={i === at ? 'on' : ''}>
+            <header>
+              <div>
+                <p className="xp-when">{e.period}<span>{e.place}</span></p>
+                <h3 className="wide">{e.role}</h3>
+                <p className="xp-org">{e.org}</p>
+              </div>
+              {phone || i === at ? <DotPicture key={phone ? 'flat' : 'live'} name={e.glyph} flat={phone} /> : null}
+            </header>
+            <p className="xp-lead">{e.lead}</p>
+            {e.points.length ? <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul> : null}
+            {e.link ? <Link className="btn" to={e.link[1]}>{e.link[0]}</Link> : null}
+          </article>
+        ))}
       </div>
-
-      {/* content melts into blur at the bottom edge of the viewport */}
-      <GradualBlur
-        target="page"
-        position="bottom"
-        height="7rem"
-        strength={2}
-        divCount={5}
-        curve="bezier"
-        exponential
-        opacity={1}
-        zIndex={40}
-      />
     </section>
   )
 }

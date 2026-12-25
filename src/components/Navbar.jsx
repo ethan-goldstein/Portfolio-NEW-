@@ -1,94 +1,38 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { nav, profile } from '../content/data'
-import Magnetic from './Magnetic'
+import { nav } from '../content/data'
 
-const splitAt = 4 // 4 links left of the logo, 3 + Resume on the right = even 4/4
+const link = (item) => (
+  <NavLink key={item.path} to={item.path} end={item.path === '/'} className="nav-link">
+    {item.label}
+  </NavLink>
+)
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const location = useLocation()
+  const { pathname } = useLocation()
+  useEffect(() => setOpen(false), [pathname])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    onScroll()
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [open])
 
-  useEffect(() => setOpen(false), [location.pathname])
-
-  const left = nav.slice(0, splitAt)
-  const right = nav.slice(splitAt)
-
-  const renderLink = (item) => (
-    <NavLink
-      key={item.path}
-      to={item.path}
-      end={item.path === '/'}
-      className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-    >
-      <span className="num">{item.id}</span>
-      {item.label}
-    </NavLink>
-  )
+  // on Home the logo plays the opening again
+  const again = (e) => { if (pathname === '/') { e.preventDefault(); window.dispatchEvent(new Event('eg:replay')) } }
 
   return (
-    <>
-      <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <nav className="nav-side left">{left.map(renderLink)}</nav>
-
-        <Magnetic strength={0.3}>
-          <Link to="/" className="logo-cursive" aria-label="Home">
-            EG
-            <span className="sr-only">{profile.initials} · Home</span>
-          </Link>
-        </Magnetic>
-
-        <nav className="nav-side right">{right.map(renderLink)}</nav>
-
-        <button
-          className="nav-toggle"
-          aria-label="Menu"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span style={{ transform: open ? 'translateY(7px) rotate(45deg)' : 'none' }} />
-          <span style={{ opacity: open ? 0 : 1 }} />
-          <span style={{ transform: open ? 'translateY(-7px) rotate(-45deg)' : 'none' }} />
-        </button>
-      </header>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {nav.map((item, i) => (
-              <motion.div
-                key={item.path}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05 * i }}
-              >
-                <NavLink
-                  to={item.path}
-                  end={item.path === '/'}
-                  className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                >
-                  <span className="num">{item.id}</span> {item.label}
-                </NavLink>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+    <header className={`navbar ${open ? 'is-open' : ''}`}>
+      <nav className="nav-side" aria-label="Main">{nav.slice(0, 3).map(link)}</nav>
+      <Link to="/" className="logo" aria-label="Ethan Goldstein, home" onClick={again}>EG</Link>
+      <nav className="nav-side right" aria-label="More">{nav.slice(3).map(link)}</nav>
+      <button className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
+        <span /><span />
+      </button>
+      <nav id="menu" className="menu" aria-label="Menu" hidden={!open}>{nav.map(link)}</nav>
+    </header>
   )
 }

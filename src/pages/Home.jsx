@@ -1,44 +1,59 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { profile, nav } from '../content/data'
-import FluidText from '../components/FluidText'
-import Magnetic from '../components/Magnetic'
+import { profile } from '../content/data'
+import { fieldRef } from '../dots/ref'
+import Name from '../components/Name'
 
-const fade = {
-  hidden: { opacity: 0, y: 20 },
-  show: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 + i * 0.12 },
-  }),
-}
+const SEEN = 'eg-intro'
+const seen = () => { try { return sessionStorage.getItem(SEEN) } catch { return null } }
+const mark = () => { try { sessionStorage.setItem(SEEN, '1') } catch { /* private window: it just plays again */ } }
 
-export default function Home() {
-  // a couple of key chapters surfaced as "enter" links
-  const quick = nav.filter((n) => ['/projects', '/background', '/contact'].includes(n.path))
+export default function Home({ onIntro }) {
+  const name = useRef(null)
+
+  useEffect(() => {
+    let skip = () => {}
+    let live = true
+    const play = (first) => {
+      skip()
+      const field = fieldRef.current
+      if (!field) { onIntro(false); return }
+      onIntro(true)
+      skip = field.form(name.current, { first, onReveal: () => { if (live) { mark(); onIntro(false) } } })
+    }
+    play(!seen())
+    const again = () => play(true)
+    const cut = () => skip()
+    window.addEventListener('keydown', cut)
+    window.addEventListener('pointerdown', cut)
+    window.addEventListener('eg:replay', again)
+    return () => {
+      live = false
+      skip()
+      onIntro(false)
+      window.removeEventListener('keydown', cut)
+      window.removeEventListener('pointerdown', cut)
+      window.removeEventListener('eg:replay', again)
+    }
+  }, [onIntro])
 
   return (
     <section className="home">
-      <motion.div variants={fade} custom={0} initial="hidden" animate="show" className="home-eyebrow">
-        <span className="dot" />
-        <span className="eyebrow">{profile.role} - {profile.availability}</span>
-      </motion.div>
-
-      <motion.h1 variants={fade} custom={1} initial="hidden" animate="show" className="home-title">
-        <FluidText as="span" text="ETHAN" />
-        <br />
-        <FluidText as="span" className="l2" text="GOLDSTEIN" hoverColor="234,179,8" hoverOpacity={0.7} />
-      </motion.h1>
-
-      <motion.p variants={fade} custom={2} initial="hidden" animate="show" className="home-tagline">
-        {profile.tagline}
-      </motion.p>
-
-      {/* bottom HUD corners */}
-      <motion.div variants={fade} custom={3} initial="hidden" animate="show" className="home-hud bl">
-        <div>{profile.location}</div>
+      <p className="home-role"><i />{profile.role} at {profile.company}</p>
+      <h1>
+        <span className="sr-only">{profile.name}</span>
+        <Name ref={name} className="home-name" />
+      </h1>
+      <p className="home-tagline">{profile.tagline}</p>
+      <p className="home-line">{profile.line}</p>
+      <div className="actions">
+        <Link className="btn solid" to="/projects">See the projects</Link>
+        <Link className="btn" to="/resume">Resume</Link>
+      </div>
+      <p className="home-foot">
+        <span>{profile.location}</span>
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </motion.div>
+      </p>
     </section>
   )
 }

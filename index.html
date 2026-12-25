@@ -3,44 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06070a" />
-    <meta
-      name="description"
-      content="Ethan Goldstein: software engineer focused on AI systems, workflow automation, and LLM integration. Portfolio of interactive, 3D-driven experiences."
-    />
+    <meta name="theme-color" content="#000000" />
+    <!-- scripts/pages.mjs fills these in for every page when the site is built -->
+    <meta name="description" content="Ethan Goldstein, software engineer at SafeRides. I build software, try hard to break it, and publish the results, even when they prove me wrong." />
     <title>Ethan Goldstein · Software Engineer</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- only the EG in the logo. The other two typefaces ship with the site. -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Pacifico&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&text=EG&display=swap" rel="stylesheet" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ethan Goldstein · Software Engineer" />
+    <meta property="og:site_name" content="Ethan Goldstein" />
     <meta property="og:title" content="Ethan Goldstein · Software Engineer" />
-    <meta property="og:description" content="Software engineer focused on AI systems, workflow automation, and LLM integration. A portfolio of interactive, 3D-driven experiences." />
+    <meta property="og:description" content="Software engineer at SafeRides." />
     <meta property="og:url" content="https://ethangoldstein.dev/" />
     <meta property="og:image" content="https://ethangoldstein.dev/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ethan Goldstein&#x27;s portfolio homepage" />
+    <meta property="og:image:alt" content="Ethan Goldstein, Software Engineer" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ethan Goldstein · Software Engineer" />
-    <meta name="twitter:description" content="Software engineer focused on AI systems, workflow automation, and LLM integration. A portfolio of interactive, 3D-driven experiences." />
+    <meta name="twitter:description" content="Software engineer at SafeRides." />
     <meta name="twitter:image" content="https://ethangoldstein.dev/og.jpg" />
-    <meta name="twitter:image:alt" content="Ethan Goldstein&#x27;s portfolio homepage" />
+    <meta name="twitter:image:alt" content="Ethan Goldstein, Software Engineer" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="max-width: 40rem; margin: 20vh auto; padding: 0 1.5rem; color: #fff; font: 1.125rem/1.6 system-ui, sans-serif">
+        Ethan Goldstein, software engineer at SafeRides. This site needs JavaScript to run. You can still reach me at
+        <a href="mailto:ethan.goldstein.dev@gmail.com">ethan.goldstein.dev@gmail.com</a> or see my work on
+        <a href="https://github.com/ethan-goldstein">GitHub</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

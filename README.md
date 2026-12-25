@@ -1,37 +1,38 @@
 # ethangoldstein.dev
 
-Personal portfolio of **Ethan Goldstein**: software engineer focused on AI systems, workflow automation, and LLM integration.
+The portfolio of **Ethan Goldstein**, software engineer.
 
 **Live site:** [ethangoldstein.dev](https://ethangoldstein.dev)
 
-## What this site is
+## The idea
 
-A cinematic, fully custom React portfolio. Every page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of dots. One field of about 27,000 of them draws the opening, forms the name, then becomes the slow ribbon behind every page. Project videos form out of dots too, and come apart again when you pick another one.
 
-| Page | Experience |
+| Page | What it is |
 |---|---|
-| **Home** | Fluid WebGL "liquid ether" background that reacts to the cursor |
-| **Background** | Scroll-scrubbed video journey: an astronaut (luma-keyed to true transparency) drifting through an interactive galaxy starfield with cursor repulsion, film grain, and letterbox framing |
-| **Interests** | A retro CRT laptop whose on-screen icons open live summaries |
-| **Skills** | 20 tilted icon cards with desynchronized glow pulses, plus leadership badges |
-| **Projects** | Apple-style 3D coverflow with real glass-floor reflections and a detail modal |
-| **Experience** | Interactive perlin wave-line field; the timeline descends by year in paired glass cards with white/gold halos |
-| **Resume** | Embedded, scrollable PDF with download fallback |
-| **Contact** | Full-color brand icons with per-platform glow effects |
+| **Home** | Name, role, one sentence. No scrolling. |
+| **Projects** | Every project in one list, with the picked one's video, best number and links. Click, arrow keys or swipe. |
+| **/projects/name** | One page per project: the full story, the numbers and the film if there is one. |
+| **Experience** | Jobs and school on the left, details on the right. |
+| **About** | README (who I am and how I work), Toolkit and Interests. |
+| **Resume** | The PDF, with a download button. |
+| **Contact** | Email and links. |
 
-## Technical highlights
+## How it works
 
-- **Scroll-driven video scrubbing**: page scroll drives `video.currentTime` with frame-quantized seeking on all-intra encoded video, plus automatic degradation to an ambient loop if seek latency is high
-- **Alpha-channel video compositing**: the astronaut ships as luma-keyed HEVC+alpha (Safari) and VP9+alpha (Chromium/Firefox), composited live over a WebGL starfield
-- **Three WebGL systems**: an `ogl` fluid simulation, an `ogl` galaxy shader with cursor repulsion, and a React Three Fiber particle field, swapped per route at the app level
-- **Custom motion language**: line-mask text reveals, gradual edge blur, magnetic buttons, a custom blend-mode cursor, and Lenis smooth scrolling wired into framer-motion
-- **Single content source**: all copy, projects, and experience live in one data file (`src/content/data.js`)
+- **`src/dots/field.js`**: the dots behind the page. Raw WebGL2, no library. Each dot's position is worked out on the GPU from its row and column.
+- **`src/dots/DotMedia.jsx`**: the video effect. The dots draw the project's picture, run together into a ring of gold, and the ring opens onto the real `<video>`.
+- **`src/dots/glyphs.js`**: every picture the dots can draw. `glyph` in `data.js` picks one by name.
+- **`src/dots/DotPicture.jsx`**: a spot on a page for one of those pictures (Interests, Experience, project pages).
+- **`src/content/data.js`**: every word on the site.
+- **`src/content/meta.js`** and **`scripts/pages.mjs`**: the build writes a real HTML file for every page, with its own title, description and preview picture, plus a sitemap.
+- With reduced motion switched on, or without WebGL, everything still shows and works. It just skips the dots.
 
 ## Stack
 
-React 18 · Vite 5 · framer-motion · Three.js / React Three Fiber · ogl · Lenis · GitHub Actions → GitHub Pages
+React 18, Vite 5, React Router, WebGL2. GitHub Actions to GitHub Pages. Type is Anybody and Mona Sans.
 
-## Run locally
+## Run it
 
 ```bash
 npm install
@@ -40,7 +41,7 @@ npm run build    # production build to dist/
 npm run preview  # serve the production build
 ```
 
-Deploys automatically to GitHub Pages on every push to `master` via `.github/workflows/deploy.yml`.
+Every push to `master` deploys through `.github/workflows/deploy.yml`.
 
 ## License
 

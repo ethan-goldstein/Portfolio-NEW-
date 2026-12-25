@@ -1,26 +1,21 @@
-import { motion } from 'framer-motion'
 import { profile } from '../content/data'
+import page from '../assets/resume-page.jpg'
 
 export default function Resume() {
   return (
-    <section className="resume-page">
-      <motion.div
-        className="resume-inner"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="resume-head">
-          <p className="page-index">06 · Resume</p>
-          <a className="me-resume" href={profile.resumeUrl} download={profile.resumeFilename} data-cursor="hover">
-            ↓ Download PDF
-          </a>
+    <section className="resume screen">
+      <header>
+        <h1 className="wide">Resume</h1>
+        <div className="actions">
+          <a className="btn solid" href={profile.resumeUrl} download={profile.resumeFilename}>Download PDF</a>
+          <a className="btn" href={profile.resumeUrl} target="_blank" rel="noreferrer">Open full size</a>
         </div>
-
-        <div className="resume-frame">
-          <iframe src={`${profile.resumeUrl}#view=FitH`} title={`${profile.name} resume`} />
-        </div>
-      </motion.div>
+      </header>
+      {/* Phones can't show a PDF inside a page, so they get a picture of it that opens the real one. */}
+      <iframe src={`${profile.resumeUrl}#view=FitH&toolbar=0&navpanes=0`} title={`${profile.name}, resume`} />
+      <a className="resume-image" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+        <img src={page} loading="lazy" alt={`Resume of ${profile.name}. Opens the PDF.`} />
+      </a>
     </section>
   )
 }

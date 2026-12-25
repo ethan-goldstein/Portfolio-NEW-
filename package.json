@@ -3,26 +3,25 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal portfolio of Ethan Goldstein — Design / Creative. Dark, cinematic, 3D + scroll-driven.",
+  "description": "Portfolio of Ethan Goldstein, software engineer.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && node scripts/pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@react-three/drei": "^9.114.0",
-    "@react-three/fiber": "^8.17.10",
+    "@fontsource-variable/anybody": "^6.0.0",
+    "@fontsource-variable/mona-sans": "^6.0.0",
     "framer-motion": "^11.11.9",
     "lenis": "^1.1.16",
     "motion": "^12.41.0",
     "ogl": "^1.0.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.27.0",
-    "three": "^0.169.0"
+    "react-router-dom": "^6.27.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.3",
-    "vite": "^5.4.10"
+    "vite": "^6.4.6"
   }
 }
