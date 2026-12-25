@@ -21,7 +21,7 @@ export const profile = {
   role: 'Software Engineer',
   company: 'SafeRides',
   tagline: 'Software | AI and Autonomy | Defense Tech',
-  line: 'I never picked a lane. The best ideas usually come from the next one over.',
+  line: 'Relentless curiosity, pattern recognition and delusional optimism, with enough calm discernment and strategic dispassion to make the delusional part real.',
   location: 'Washington, DC',
   email: 'ethan.goldstein.dev@gmail.com',
   photo: asset('ProfilePicture.jpg'),
