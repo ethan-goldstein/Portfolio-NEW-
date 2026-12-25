@@ -21,7 +21,7 @@ export const profile = {
   role: 'Software Engineer',
   company: 'SafeRides',
   tagline: 'Software | AI and Autonomy | Defense Tech',
-  line: 'I spot a problem, get an idea, and build it: a drone that follows a person, a database that remembers, my own search engine.',
+  line: 'I never picked a lane. The best ideas usually come from the next one over.',
   location: 'Washington, DC',
   email: 'ethan.goldstein.dev@gmail.com',
   photo: asset('ProfilePicture.jpg'),
@@ -50,8 +50,8 @@ export const socials = [
 export const about = {
   // The first tab: who I am on the left, how I work on the right
   readme: {
-    lead: 'I’m a software engineer at SafeRides, a campus rideshare startup, working across its rider app, driver app, backend and admin panel.',
-    more: 'I’m also finishing a Computer Information Systems degree at the University of South Carolina, graduating May 2027.',
+    lead: 'I’m a software engineer, a college senior, and usually in the middle of building something nobody assigned me.',
+    more: 'I work at SafeRides, a campus rideshare startup, and graduate from the University of South Carolina in May 2027 with a degree in Computer Information Systems.',
     facts: [
       ['Spring 2027', 'Software Engineering, Computer Networks, Database Design, Statistical Methods II and Capstone II.'],
       ['Clearance', 'Active Public Trust clearance.'],
@@ -72,7 +72,7 @@ export const about = {
     },
     {
       title: 'Fewer moving parts',
-      text: 'My agent platform runs on the SQLite that ships with Node. My research engine has no machine learning library in it. Less to break.',
+      text: 'Every dependency is something that can break on its own schedule. My trading research engine doesn’t use a single machine learning library.',
     },
     {
       title: 'Lock the door first',
@@ -95,11 +95,11 @@ export const about = {
   // the third word is the picture the dots draw, from src/dots/glyphs.js
   interests: [
     ['AI', 'I like tools that still work with the network unplugged. If a model can run on my machine, that’s where I want it.', 'ai'],
-    ['Drones', 'Flying one with my hands, getting it to follow a person, and making sure it knows when to stop.', 'drone'],
-    ['Defense', 'Sensing, autonomy, and software that has to be right the first time. SENTINEL is my prototype in that direction.', 'radar'],
+    ['Drones', 'Code that has to deal with wind, gravity and a dying battery. Nothing shows you a bad idea faster.', 'drone'],
+    ['Defense', 'Sensing, autonomy, and software that has to be right the first time. It’s the field I’d most like to build for.', 'radar'],
     ['Software engineering', 'Apps, APIs, query engines. I like building the part most people import, then finding out why they import it.', 'code'],
-    ['Algorithms', 'Data structures are my favorite kind of puzzle. My search engine runs on two indexes built from scratch, one for meaning and one for words.', 'tree'],
-    ['Networks', 'DNS, Wi-Fi, and what a signal gives away. My Raspberry Pi sends 91,975 ad and tracker addresses nowhere.', 'wifi'],
+    ['Algorithms', 'Data structures are my favorite kind of puzzle. Pick the right one and an hour of waiting turns into a blink.', 'tree'],
+    ['Networks', 'The plumbing nobody thinks about until it breaks. I think about it anyway.', 'wifi'],
     ['Games', 'Streetball in Unreal Engine, baseball and kart racing in the browser. Sixty frames a second is a strict code reviewer.', 'pad'],
     ['Tech', 'Hardware, Linux, whatever’s new. I’d rather take something apart than read about it.', 'chip'],
   ],

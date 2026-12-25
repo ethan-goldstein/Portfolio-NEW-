@@ -27,6 +27,7 @@ uniform vec4 uBox;      // the ring: centre, half width, half height
 uniform vec4 uRing;     // corner radius, how far round it has spun, and how much of each group is on it
 uniform vec4 uMouse;    // where the cursor is, how strongly it pushes, and the seconds in this frame
 uniform vec2 uMove;     // how fast the cursor is moving
+uniform vec2 uCalm;     // 1 where the cursor has no effect: on the ring, on a picture
 uniform vec3 uBurst;    // a click: where, and how long ago
 uniform vec4 uPose;     // centre y, amplitude, slope, half width  (all as a share of the height)
 uniform vec4 uLook;     // brightness, twist, x offset, x scale
@@ -97,14 +98,14 @@ void main() {
   // ---- the cursor. A push outwards, a drag along with it, a spring home
   float dt = uMouse.w;
   vec2 off = aOff.xy, vel = aOff.zw, from = pos + off - uMouse.xy;
-  float far = length(from), reach = uRes.x < 641.0 ? 0.55 : 1.0, near = exp(-far * far / (12500.0 * reach * reach)) * uMouse.z;
+  float far = length(from), reach = uRes.x < 641.0 ? 0.55 : 1.0, touch = (1.0 - uCalm.x * q) * (1.0 - uCalm.y * g), near = exp(-far * far / (12500.0 * reach * reach)) * uMouse.z * touch;
   vec2 away = from / max(far, 1.0);
   float weight = 0.7 + 0.7 * rnd2;
   vel += away * near * 6800.0 * reach / weight * dt;
   vel += (uMove - vel) * min(1.0, near * smoothstep(60.0, 700.0, length(uMove)) * 11.0 * dt);
   vec2 hit = pos + off - uBurst.xy;
   float wave = (length(hit) - uBurst.z * 1100.0) / 70.0;
-  vel += hit / max(length(hit), 1.0) * exp(-wave * wave - uBurst.z * 3.2) * 9500.0 / weight * dt;
+  vel += hit / max(length(hit), 1.0) * exp(-wave * wave - uBurst.z * 3.2) * 9500.0 * touch / weight * dt;
   vel += -off * 30.0 * dt;
   vel *= exp(-4.0 * dt);
   off += vel * dt;
@@ -240,7 +241,7 @@ export function createField(canvas) {
   let round = null // asks the page where the ring goes
   let ringTo = [0, 0], ringIs = [0, 0], spin = 0, at = { x: 0, y: 0, hx: 40, hy: 40, r: 40, spin: 0.02 }
   const mouse = { x: 0, y: 0, vx: 0, vy: 0, on: 0, push: 0, t: 0, }, burst = { x: 0, y: 0, age: 9 }
-  let step = 0.016
+  let step = 0.016, calmed = [0, 0]
 
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016)
@@ -286,6 +287,7 @@ export function createField(canvas) {
     gl.uniform4f(u.uRing, at.r, spin, ringIs[0], ringIs[1])
     gl.uniform4f(u.uMouse, mouse.x - W / 2, H / 2 - mouse.y, mouse.push, step)
     gl.uniform2f(u.uMove, mouse.vx, -mouse.vy)
+    gl.uniform2f(u.uCalm, calmed[0], calmed[1])
     gl.uniform3f(u.uBurst, burst.x - W / 2, H / 2 - burst.y, burst.age)
     gl.bindVertexArray(vaos[turn])
     gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, offs[1 - turn])
@@ -452,8 +454,11 @@ export function createField(canvas) {
     return true
   }
 
+  /* Leave the ring, or a picture, alone when the cursor goes over it. The ribbon always plays. */
+  const calm = (onRing, onPicture) => { calmed = [onRing ? 1 : 0, onPicture ? 1 : 0] }
+
   return {
-    shape, unshape, ring,
+    shape, unshape, ring, calm,
     pose(key) { target = POSES[key] || POSES.home; if (still) { pose = [...target]; paint() } },
     /* pages other than Home: the ribbons are simply drawn in */
     open() { if (still) return; const t0 = performance.now(); draw = 0; show = (n) => { draw = smooth((n - t0) / 900) * 1.3; if (draw >= 1.3) show = null } },

@@ -60,7 +60,7 @@ export default function Projects() {
       </ol>
       <div className="work-show">
         <div className="work-pic" onPointerDown={start} onPointerUp={end} onPointerCancel={() => (down.current = null)}>
-          <DotMedia src={p.media} poster={p.poster} glyph={p.glyph} alt={`${p.name}: ${p.title}`} />
+          <DotMedia calm src={p.media} poster={p.poster} glyph={p.glyph} alt={`${p.name}: ${p.title}`} />
         </div>
         <div className="work-info" key={p.slug} aria-live="polite">
           <h2>{p.title}</h2>

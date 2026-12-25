@@ -26,7 +26,7 @@ export default function Project() {
         </div>
         <DotPicture name={p.glyph} />
       </header>
-      <DotMedia share src={p.media} poster={p.poster} alt={`${p.name}: ${p.title}`} />
+      <DotMedia share calm src={p.media} poster={p.poster} alt={`${p.name}: ${p.title}`} />
       <div className="project-top">
         <p className="project-line">{p.line}</p>
         <ProjectLinks p={p} onFilm={p.film ? () => setFilm(true) : null} />

@@ -20,8 +20,10 @@ const CORNER = 14
  * round it, and the path the dots run along. The ring is a circle until it meets the nearer edges,
  * then its sides flatten and it becomes the frame.
  *
+ * `share` leaves the dots that draw pictures to the page. `calm` keeps the cursor off the ring.
+ *
  * With no WebGL the glow still opens by itself. With reduced motion the frame is simply there. */
-export default function DotMedia({ src, poster, alt, glyph, share = false, className = '' }) {
+export default function DotMedia({ src, poster, alt, glyph, share = false, calm = false, className = '' }) {
   const [shown, setShown] = useState({ src, poster, alt, glyph })
   const box = useRef(null), media = useRef(null), halo = useRef(null), stage = useRef(null)
   const now = useRef({ open: 0, spin: 0.4, raf: 0, tick: null, seen: false, shut: false })
@@ -69,7 +71,8 @@ export default function DotMedia({ src, poster, alt, glyph, share = false, class
   useEffect(() => {
     const ro = new ResizeObserver(lay)
     ro.observe(box.current)
-    return () => { ro.disconnect(); cancelAnimationFrame(now.current.raf); fieldRef.current?.ring(null); if (glyph) fieldRef.current?.unshape() }
+    fieldRef.current?.calm(calm, calm && !share)
+    return () => { fieldRef.current?.calm(false, false); ro.disconnect(); cancelAnimationFrame(now.current.raf); fieldRef.current?.ring(null); if (glyph) fieldRef.current?.unshape() }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // a new project: draw the ring shut, then swap what is inside
